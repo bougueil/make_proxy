@@ -38,6 +38,17 @@ defmodule MakeProxy.Logger do
     )
   end
 
+  def log_error(
+        [:make_proxy, :connection, server_type],
+        _measurements,
+        metadata,
+        _config
+      ) do
+    Logger.error(
+      "noalert make_proxy_#{server_type} metadata: #{inspect(metadata)} server_type: #{server_type}"
+    )
+  end
+
   def log_error(_event, _measurements, _metadata, _config) do
   end
 end

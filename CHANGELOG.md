@@ -3,7 +3,7 @@
 ## v0.4.0  (not-released)
  * add systemd/User (~/.config/systemd/user/)
  * address ipv6 connectivity
- * add system documentation
+ * add systemd / umbrella documentation
 
 ## v0.3.0  (2025-09-22)
  * change socket backend

@@ -14,8 +14,8 @@ defmodule MakeProxy.Worker.Server do
     {:continue, state, socket.read_timeout}
   end
 
-  @impl ThousandIsland.Handler
   # first message from client
+  @impl ThousandIsland.Handler
   def handle_data(request, socket, %{key: key, remote: nil} = state) do
     case connect_to_remote(request, key) do
       {:ok, remote} ->
@@ -29,7 +29,7 @@ defmodule MakeProxy.Worker.Server do
         :telemetry.execute(@telemetry_event, %{}, %{
           error: error,
           remote_address: socket.span.start_metadata.remote_address,
-          ctx: "invalid_connection_params"
+          ctx: "invalid conn params"
         })
 
         {:close, state}
@@ -51,13 +51,14 @@ defmodule MakeProxy.Worker.Server do
         :telemetry.execute(@telemetry_event, %{}, %{
           error: error,
           remote_address: socket.span.start_metadata.remote_address,
-          ctx: "unable_to_forward"
+          ctx: "unable to serve request"
         })
 
         {:error, error, state}
     end
   end
 
+  @impl ThousandIsland.Handler
   def handle_error(reason, socket, _state) do
     :telemetry.execute(@telemetry_event, %{}, %{
       error: reason,
@@ -67,6 +68,7 @@ defmodule MakeProxy.Worker.Server do
   end
 
   # recv from server, and send back to client
+  @impl GenServer
   def handle_info({:tcp, remote, resp}, {socket, %{key: key, remote: remote} = _state} = so_st) do
     with :ok <- ThousandIsland.Socket.send(socket, Crypto.encrypt(key, resp)),
          :ok <- :inet.setopts(remote, active: :once) do
@@ -85,7 +87,7 @@ defmodule MakeProxy.Worker.Server do
     :telemetry.execute(@telemetry_event, %{}, %{
       error: msg,
       remote_address: socket.span.start_metadata.remote_address,
-      ctx: "handle_info/2"
+      ctx: "handle_info/2 unknown msg "
     })
 
     {:stop, {:shutdown, :peer_closed}, so_st}
