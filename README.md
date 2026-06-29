@@ -63,7 +63,7 @@ where "myIV_is_16_bytes" is a 16 bytes string.
 
 ```
 
-#### 🔍 Verify Mount
+#### 🔍 Verify `make_proxy` runtime
 
 Check systemd service:
 
@@ -71,10 +71,10 @@ Check systemd service:
 systemctl --user status make_proxy.service
 ```
 
-Ensure make_proxy is listening either on port 7070 for client or 7071 for server :
+Ensure `make_proxy` is listening either on port `7070` for client or port `7071` for server :
 
 ```bash
-ss -ltpn
+ss -ltpn | grep 707
 ```
 ---
 
@@ -91,7 +91,7 @@ rm ~/.config/systemd/user/make_proxy.service
 
 #### 🛟 Troubleshooting
 
-If make_proxy isn't listening on 7070 or 7071:
+If `make_proxy` isn't listening on 7070 or 7071:
 
 ```bash
 journalctl --user -u make_proxy.service
