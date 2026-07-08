@@ -76,6 +76,13 @@ Ensure `make_proxy` is listening either on port `7070` for client or port `7071`
 ```bash
 ss -ltpn | grep 707
 ```
+
+#### prevent logout from stopping make_proxy.service
+
+```bash
+loginctl enable-linger $USER
+systemctl restart systemd-logind
+```
 ---
 
 #### 🧼 Uninstall
